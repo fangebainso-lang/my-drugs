@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About Gainlab Storet </title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --black: #484343;
+            --dark: #f4f2f2;
+            --dark2: #1a1a1a;
+            --gray: #2a2a2a;
+            --border: #2e2e2e;
+            --text: #e8e8e8;
+            --muted: #888888;
+            --accent: #7ff27f;
+            --accent2: #7ff27f;
+            --white: #ffffff;
+        }
+
+        html,
+        body {
+            height: 100%;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--black);
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        /* TOP BAR */
+        .topbar {
+            background: var(--accent);
+            color: var(--black);
+            text-align: center;
+            padding: 0.55rem 1rem;
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+        }
+
+        /* DISCLAIMER */
+        .nav-disclaimer {
+            width: 100%;
+            text-align: center;
+            font-size: 0.68rem;
+            color: var(--muted);
+            letter-spacing: 0.5px;
+            padding: 0.4rem 1rem;
+            border-bottom: 1px solid var(--border);
+            background: var(--dark);
+        }
+
+        /* NAV */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 200;
+            background: rgba(10, 10, 10, 0.97);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 5%;
+            height: 64px;
+        }
+
+        .nav-logo img {
+            height: 40px;
+            width: auto;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 0;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links li {
+            position: relative;
+        }
+
+        .nav-links>li>a {
+            display: block;
+            padding: 0.5rem 0.9rem;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--muted);
+            transition: color 0.2s;
+            white-space: nowrap;
+        }
+
+        .nav-links>li>a:hover,
+        .nav-links>li>a.active {
+            color: var(--white);
+        }
+
+        .nav-links li:hover .dropdown {
+            display: block;
+        }
+
+        .dropdown {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: var(--dark2);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            min-width: 190px;
+            padding: 0.5rem 0;
+            z-index: 300;
+        }
+
+        .dropdown a {
+            display: block;
+            padding: 0.55rem 1.1rem;
+            font-size: 0.82rem;
+            color: var(--muted);
+            text-decoration: none;
+            transition: color 0.15s, background 0.15s;
+        }
+
+        .dropdown a:hover {
+            color: var(--white);
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        .nav-shop-btn {
+            background: var(--accent);
+            color: var(--black) !important;
+            padding: 0.45rem 1.1rem !important;
+            border-radius: 6px;
+            font-weight: 700 !important;
+            font-size: 0.82rem !important;
+            margin-left: 0.5rem;
+            transition: background 0.2s !important;
+        }
+
+        .nav-shop-btn:hover {
+            background: var(--accent2) !important;
+        }
+
+        /* HERO */
+        .hero {
+            padding: 6rem 5% 5rem;
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: clamp(2rem, 5vw, 3.6rem);
+            font-weight: 800;
+            line-height: 1.15;
+            color: var(--white);
+            margin-bottom: 1.5rem;
+            letter-spacing: -1px;
+        }
+
+        .hero p {
+            font-size: clamp(0.95rem, 1.5vw, 1.1rem);
+            font-weight: 300;
+            line-height: 1.85;
+            color: var(--muted);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* STATS */
+        .stats-strip {
+            background: var(--accent);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .stat-item {
+            flex: 1 1 180px;
+            text-align: center;
+            padding: 2.2rem 2rem;
+            border-right: 1px solid rgba(0, 0, 0, 0.15);
+        }
+
+        .stat-item:last-child {
+            border-right: none;
+        }
+
+        .stat-number {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--black);
+            line-height: 1;
+            margin-bottom: 0.3rem;
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: rgba(0, 0, 0, 0.65);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* SECTION SHARED */
+        section {
+            padding: 5rem 5%;
+        }
+
+        .section-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .section-label {
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 0.8rem;
+        }
+
+        .section-title {
+            font-size: clamp(1.6rem, 3vw, 2.4rem);
+            font-weight: 800;
+            color: var(--white);
+            letter-spacing: -0.5px;
+            margin-bottom: 2.5rem;
+        }
+
+        /* MISSION */
+        .mission {
+            background: var(--dark);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .mission-box {
+            background: var(--dark2);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 3rem;
+            max-width: 860px;
+            margin: 0 auto;
+        }
+
+        .mission-box h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 1.2rem;
+        }
+
+        .mission-box p {
+            font-size: 1rem;
+            color: var(--muted);
+            line-height: 1.9;
+        }
+
+        /* CORE VALUES */
+        .values {
+            background: var(--black);
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .value-card {
+            background: var(--dark);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 2rem 1.8rem;
+            transition: border-color 0.25s, transform 0.25s;
+        }
+
+        .value-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-4px);
+        }
+
+        .value-icon {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .value-card h3 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 0.6rem;
+        }
+
+        .value-card p {
+            font-size: 0.88rem;
+            color: var(--muted);
+            line-height: 1.7;
+        }
+
+        /* STORY */
+        .story {
+            background: var(--dark);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .story-timeline {
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            max-width: 800px;
+        }
+
+        .story-timeline::before {
+            content: '';
+            position: absolute;
+            left: 15px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--accent), transparent);
+        }
+
+        .story-item {
+            display: flex;
+            gap: 2rem;
+            padding: 0 0 3rem 3rem;
+            position: relative;
+        }
+
+        .story-dot {
+            position: absolute;
+            left: 8px;
+            top: 4px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: var(--accent);
+            border: 3px solid var(--dark);
+            z-index: 1;
+        }
+
+        .story-tag {
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 0.4rem;
+        }
+
+        .story-content h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 0.8rem;
+        }
+
+        .story-content p {
+            font-size: 0.9rem;
+            color: var(--muted);
+            line-height: 1.8;
+        }
+
+        /* CTA */
+        .cta-section {
+            background: var(--dark2);
+            border-top: 1px solid var(--border);
+            text-align: center;
+            padding: 5rem 5%;
+        }
+
+        .cta-section h2 {
+            font-size: clamp(1.6rem, 3vw, 2.4rem);
+            font-weight: 800;
+            color: var(--white);
+            margin-bottom: 1rem;
+            letter-spacing: -0.5px;
+        }
+
+        .cta-section p {
+            font-size: 1rem;
+            color: var(--muted);
+            max-width: 500px;
+            margin: 0 auto 2rem;
+            line-height: 1.8;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-green {
+            background: var(--accent);
+            color: var(--black);
+            padding: 0.85rem 2rem;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-block;
+            transition: background 0.2s, transform 0.15s;
+        }
+
+        .btn-green:hover {
+            background: var(--accent2);
+            transform: translateY(-2px);
+        }
+
+        .btn-ghost {
+            background: transparent;
+            color: var(--white);
+            padding: 0.85rem 2rem;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            transition: border-color 0.2s, transform 0.15s;
+        }
+
+        .btn-ghost:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        /* FOOTER */
+        footer {
+            background: var(--dark);
+            border-top: 1px solid var(--border);
+            padding: 3rem 5% 2rem;
+        }
+
+        .footer-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .footer-brand img.logo {
+            height: 50px;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .footer-brand p {
+            font-size: 0.85rem;
+            color: var(--muted);
+            line-height: 1.7;
+            margin-bottom: 1.2rem;
+        }
+
+        .footer-brand img.payment {
+            max-width: 260px;
+            opacity: 0.7;
+        }
+
+        .footer-col h5 {
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 1rem;
+        }
+
+        .footer-col ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+        }
+
+        .footer-col ul li a {
+            text-decoration: none;
+            font-size: 0.85rem;
+            color: var(--muted);
+            transition: color 0.2s;
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--white);
+        }
+
+        .footer-bottom {
+            max-width: 1100px;
+            margin: 0 auto;
+            border-top: 1px solid var(--border);
+            padding-top: 1.5rem;
+        }
+
+        .footer-bottom p {
+            font-size: 0.78rem;
+            color: var(--muted);
+            line-height: 1.7;
+            margin-bottom: 0.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .footer-inner {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .stat-item {
+                flex: 1 1 50%;
+                border-bottom: 1px solid rgba(0, 0, 0, 0.15);
+            }
+
+            .story-timeline::before {
+                left: 8px;
+            }
+
+            .story-item {
+                padding-left: 2rem;
+            }
+
+            .story-dot {
+                left: 1px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="topbar">All NEW Adjusted Prices | Every order above $200 receives a Surprise Gift 🎁</div>
+    <div class="nav-disclaimer">FOR LABORATORY RESEARCH USE ONLY — NOT FOR HUMAN OR ANIMAL CONSUMPTION</div>
+
+    <nav>
+        <a href="home.html" class="nav-logo">
+            <img src="https://media.premierbiolabs.com/premierbiocontainer/2025/11/Premier-Bio-Labs-Logo-small-120x61.png"
+                alt="Premier Bio Labs" />
+        </a>
+        <ul class="nav-links">
+            <li><a href="home.html">Home</a></li>
+            <li><a href="about.html" class="active">About</a></li>
+            <li>
+                <a href="products.html">All ▾</a>
+                <div class="dropdown">
+                    <a href="product.html">Single Vials</a>
+                    <a href="product.html">Specialty Blends</a>
+                    <a href="product.html">Research Supplies</a>
+                    <a href="product.html">Bulk Kits</a>
+                    <a href="product.html">Intranasal Sprays</a>
+                    <a href="product.html">Premier Kits</a>
+                    <a href="product.html">Summer Specials</a>
+                </div>
+            </li>
+            <li><a href="#">COAs</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="product.html" class="nav-shop-btn">Shop Now →</a></li>
+        </ul>
+    </nav>
+
+    <div class="hero">
+        <h1>Advancing Research Through Quality &amp; Integrity</h1>
+        <p>Premier Bio Labs is a trusted supplier of research-grade materials, founded by medical professionals and
+            supply chain experts to bridge the gap between scientific excellence and reliable distribution. We support
+            the global research community with verified, third-party tested materials backed by decades of combined
+            expertise.</p>
+    </div>
+
+    <div class="stats-strip">
+        <div class="stat-item">
+            <div class="stat-number">&gt;99%</div>
+            <div class="stat-label">Purity Guaranteed</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">100%</div>
+            <div class="stat-label">Third-Party Tested</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">Same Day</div>
+            <div class="stat-label">Shipping</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">24/7</div>
+            <div class="stat-label">Customer Support</div>
+        </div>
+    </div>
+
+    <section class="mission">
+        <div class="section-inner">
+            <div class="mission-box">
+                <div class="section-label">Our Mission</div>
+                <h2>Why We Exist</h2>
+                <p>To empower researchers and institutions with access to the highest-quality research materials through
+                    a unique combination of medical-grade standards and logistics excellence. We bridge scientific rigor
+                    with reliable supply chain management — delivering verified materials with the transparency, speed,
+                    and consistency your research demands. No compromise. No shortcuts.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="values">
+        <div class="section-inner">
+            <div class="section-label">Core Values</div>
+            <div class="section-title">The principles that guide every decision we make</div>
+            <div class="values-grid">
+                <div class="value-card">
+                    <div class="value-icon">🏆</div>
+                    <h3>Quality First</h3>
+                    <p>Every batch undergoes third-party verification with published COAs. We never compromise on
+                        purity, sterility, or documentation.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">📊</div>
+                    <h3>Transparency</h3>
+                    <p>Full analytical data, complete traceability, and open communication. What you see is exactly what
+                        you get — backed by data.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">🧬</div>
+                    <h3>Scientific Rigor</h3>
+                    <p>cGMP-aligned manufacturing, USP compliance, and laboratory-grade handling ensure research
+                        materials meet the highest standards.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">🚚</div>
+                    <h3>Reliability</h3>
+                    <p>Consistent inventory, fast shipping, and responsive support. When your research depends on it, we
+                        deliver — on time, every time.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="story">
+        <div class="section-inner">
+            <div class="section-label">Our Story</div>
+            <div class="section-title">Built by researchers, for researchers</div>
+            <div class="story-timeline">
+                <div class="story-item">
+                    <div class="story-dot"></div>
+                    <div class="story-content">
+                        <div class="story-tag">Founded</div>
+                        <h3>The Beginning</h3>
+                        <p>Premier Bio Labs was founded by a team of medical professionals and logistics experts who saw
+                            a critical gap in the research compound market. Frustrated by inconsistent quality, delayed
+                            shipments, and poor documentation, our founders combined medical-grade oversight with
+                            optimized distribution to create the supplier the research community deserves.</p>
+                    </div>
+                </div>
+                <div class="story-item">
+                    <div class="story-dot"></div>
+                    <div class="story-content">
+                        <div class="story-tag">Our Approach</div>
+                        <h3>Quality Meets Reliability</h3>
+                        <p>Our founding team brought together decades of combined experience in clinical research,
+                            pharmaceutical quality control, and global supply chain optimization. We implemented
+                            rigorous third-party testing protocols, partnered with cGMP-certified facilities, and built
+                            temperature-controlled logistics infrastructure to ensure product integrity from synthesis
+                            to delivery.</p>
+                    </div>
+                </div>
+                <div class="story-item">
+                    <div class="story-dot"></div>
+                    <div class="story-content">
+                        <div class="story-tag">Today</div>
+                        <h3>Trusted by Researchers Worldwide</h3>
+                        <p>Today, Premier Bio Labs serves research institutions, university labs, and independent
+                            scientists across multiple disciplines. With strategically located fulfillment centers,
+                            temperature-controlled shipping, and a team that understands both research compound
+                            chemistry and logistics operations, we deliver what researchers need: quality materials, on
+                            time, every time.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="cta-section">
+        <h2>Ready to Experience the Difference?</h2>
+        <p>Join the research community that demands more from their supplier. Quality, transparency, and reliability —
+            without compromise.</p>
+        <div class="cta-buttons">
+            <a href="products.html" class="btn-green">Browse Products</a>
+            <a href="#" class="btn-ghost">Contact Our Team</a>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <img class="logo"
+                    src="https://media.premierbiolabs.com/premierbiocontainer/2025/11/PNG-01-scaled-e1762178786665-300x153.png"
+                    alt="Premier Bio Labs" />
+                <p>Leading provider of research and bio-laboratory solutions.</p>
+                <img class="payment"
+                    src="https://media.premierbiolabs.com/premierbiocontainer/2025/11/payment-options-transparent-e1761198728242.png"
+                    alt="Payment Options" />
+            </div>
+            <div class="footer-col">
+                <h5>Legal</h5>
+                <ul>
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">Wholesale Terms</a></li>
+                    <li><a href="#">Return Policy</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Other Policies</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h5>Get in Touch</h5>
+                <ul>
+                    <li><a href="mailto:support@premierbiolabs.com">support@premierbiolabs.com</a></li>
+                    <li><a href="tel:3073702330">Call/Text 672 823 628</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p> Premier Bio Labs, All rights reserved.</p>
+            <p>All products are intended exclusively for research and development purposes and are strictly not for
+                human consumption or therapeutic use. Not intended to diagnose, treat, cure, or prevent any disease.</p>
+        </div>
+    </footer>
+
+</body>
+
+</html>

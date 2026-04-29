@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>All Products | Premier Bio Labs</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --black: #333131;
+            --dark: #111111;
+            --dark2: #1a1a1a;
+            --gray: #2a2a2a;
+            --border: #2e2e2e;
+            --text: #e8e8e8;
+            --muted: #888888;
+            --accent: #7ff27f;
+            --accent2: #7ff27f;
+            --red: #e53e3e;
+            --white: #ffffff;
+        }
+
+        html,
+        body {
+            height: 100%;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--black);
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        .topbar {
+            background: var(--accent);
+            color: var(--black);
+            text-align: center;
+            padding: 0.55rem 1rem;
+            font-size: 0.78rem;
+            font-weight: 600;
+        }
+
+        .nav-disclaimer {
+            width: 100%;
+            text-align: center;
+            font-size: 0.68rem;
+            color: var(--muted);
+            letter-spacing: 0.5px;
+            padding: 0.4rem 1rem;
+            border-bottom: 1px solid var(--border);
+            background: var(--dark);
+        }
+
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 200;
+            background: rgba(10, 10, 10, 0.97);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 5%;
+            height: 64px;
+        }
+
+        .nav-logo img {
+            height: 40px;
+            width: auto;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links li {
+            position: relative;
+        }
+
+        .nav-links>li>a {
+            display: block;
+            padding: 0.5rem 0.9rem;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--muted);
+            transition: color 0.2s;
+            white-space: nowrap;
+        }
+
+        .nav-links>li>a:hover,
+        .nav-links>li>a.active {
+            color: var(--white);
+        }
+
+        .nav-links li:hover .dropdown {
+            display: block;
+        }
+
+        .dropdown {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: var(--dark2);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            min-width: 190px;
+            padding: 0.5rem 0;
+            z-index: 300;
+        }
+
+        .dropdown a {
+            display: block;
+            padding: 0.55rem 1.1rem;
+            font-size: 0.82rem;
+            color: var(--muted);
+            text-decoration: none;
+            transition: color 0.15s, background 0.15s;
+        }
+
+        .dropdown a:hover {
+            color: var(--white);
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        .nav-shop-btn {
+            background: var(--accent);
+            color: var(--black) !important;
+            padding: 0.45rem 1.1rem !important;
+            border-radius: 6px;
+            font-weight: 700 !important;
+            font-size: 0.82rem !important;
+            margin-left: 0.5rem;
+        }
+
+        .page-header {
+            padding: 4rem 5% 3rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .page-header-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .page-header h1 {
+            font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+            font-weight: 800;
+            color: var(--white);
+            letter-spacing: -0.5px;
+            margin-bottom: 0.5rem;
+        }
+
+        .page-header p {
+            font-size: 0.95rem;
+            color: var(--muted);
+        }
+
+        .trust-bar {
+            background: var(--dark);
+            border-bottom: 1px solid var(--border);
+            padding: 1rem 5%;
+        }
+
+        .trust-bar-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            gap: 2.5rem;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .trust-badge {
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--muted);
+            white-space: nowrap;
+        }
+
+        .filter-bar {
+            background: var(--black);
+            padding: 1.5rem 5%;
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 64px;
+            z-index: 100;
+        }
+
+        .filter-bar-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            gap: 0.6rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 0.45rem 1rem;
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            background: transparent;
+            color: var(--muted);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.82rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: var(--black);
+            font-weight: 700;
+        }
+
+        .shop-main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 5%;
+        }
+
+        .cat-heading {
+            display: flex;
+            align-items: baseline;
+            gap: 1rem;
+            margin-bottom: 1.8rem;
+            margin-top: 3rem;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 1rem;
+        }
+
+        .cat-heading:first-child {
+            margin-top: 0;
+        }
+
+        .cat-heading h2 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--white);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .cat-heading a {
+            font-size: 0.8rem;
+            color: var(--accent);
+            text-decoration: none;
+            margin-left: auto;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 1.4rem;
+            margin-bottom: 1rem;
+        }
+
+        .product-card {
+            background: var(--dark);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+            position: relative;
+        }
+
+        .product-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(0, 212, 170, 0.1);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            z-index: 2;
+            padding: 0.25rem 0.6rem;
+            border-radius: 4px;
+            font-size: 0.68rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .badge-sale {
+            background: var(--red);
+            color: var(--white);
+        }
+
+        .badge-out {
+            background: var(--gray);
+            color: var(--muted);
+        }
+
+        .product-img {
+            width: 100%;
+            aspect-ratio: 1;
+            object-fit: cover;
+            display: block;
+            background: var(--dark2);
+        }
+
+        .product-body {
+            padding: 1rem 1rem 1.2rem;
+        }
+
+        .product-cat {
+            font-size: 0.68rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 0.4rem;
+        }
+
+        .product-name {
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 0.6rem;
+            line-height: 1.4;
+        }
+
+        .product-price {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.9rem;
+            flex-wrap: wrap;
+        }
+
+        .price-current {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .price-original {
+            font-size: 0.82rem;
+            color: var(--muted);
+            text-decoration: line-through;
+        }
+
+        .btn-atc {
+            width: 100%;
+            padding: 0.6rem;
+            border-radius: 7px;
+            border: none;
+            background: var(--accent);
+            color: var(--black);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-atc:hover {
+            background: var(--accent2);
+        }
+
+        .btn-atc.out {
+            background: var(--gray);
+            color: var(--muted);
+            cursor: not-allowed;
+        }
+
+        .cta-banner {
+            background: linear-gradient(135deg, #00d4aa11, #00b89411);
+            border: 1px solid var(--accent);
+            border-radius: 16px;
+            text-align: center;
+            padding: 4rem 2rem;
+            margin-top: 4rem;
+        }
+
+        .cta-banner h2 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--white);
+            margin-bottom: 0.8rem;
+            letter-spacing: -0.3px;
+        }
+
+        .cta-banner p {
+            font-size: 0.95rem;
+            color: var(--muted);
+            margin: 0 auto 1.8rem;
+            max-width: 480px;
+            line-height: 1.7;
+        }
+
+        .btn-green {
+            background: var(--accent);
+            color: var(--black);
+            padding: 0.85rem 2rem;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-block;
+            transition: background 0.2s;
+        }
+
+        .btn-green:hover {
+            background: var(--accent2);
+        }
+
+        footer {
+            background: var(--dark);
+            border-top: 1px solid var(--border);
+            padding: 3rem 5% 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .footer-brand img.logo {
+            height: 50px;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .footer-brand p {
+            font-size: 0.85rem;
+            color: var(--muted);
+            line-height: 1.7;
+            margin-bottom: 1.2rem;
+        }
+
+        .footer-brand img.payment {
+            max-width: 260px;
+            opacity: 0.7;
+        }
+
+        .footer-col h5 {
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 1rem;
+        }
+
+        .footer-col ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+        }
+
+        .footer-col ul li a {
+            text-decoration: none;
+            font-size: 0.85rem;
+            color: var(--muted);
+            transition: color 0.2s;
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--white);
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            border-top: 1px solid var(--border);
+            padding-top: 1.5rem;
+        }
+
+        .footer-bottom p {
+            font-size: 0.78rem;
+            color: var(--muted);
+            line-height: 1.7;
+            margin-bottom: 0.4rem;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .product-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-inner {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="topbar">All NEW Adjusted Prices | Every order above $200 receives a Surprise Gift 🎁</div>
+    <div class="nav-disclaimer">FOR LABORATORY RESEARCH USE ONLY — NOT FOR HUMAN OR ANIMAL CONSUMPTION</div>
+
+    <nav>
+        <a href="index.html" class="nav-logo">
+            <img src="https://media.premierbiolabs.com/premierbiocontainer/2025/11/Premier-Bio-Labs-Logo-small-120x61.png"
+                alt="Premier Bio Labs" />
+        </a>
+        <ul class="nav-links">
+            <li><a href="home.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+
+            <li>
+                <a href="product.html" class="active">All ▾</a>
+                <div class="dropdown">
+                    <a href="product.html">Single Vials</a>
+                    <a href="product.html">Specialty Blends</a>
+                    <a href="product.html">Research Supplies</a>
+                    <a href="product.html">Bulk Kits</a>
+                    <a href="product.html">Intranasal Sprays</a>
+                    <a href="product.html">Premier Kits</a>
+                    <a href="product.html">Summer Specials</a>
+                </div>
+            </li>
+            <li><a href="#">COAs</a></li>
+            <li> <a href="contact.html">Contact</a></li>
+            <li><a href="product.html" class="nav-shop-btn">Shop Now →</a></li>
+        </ul>
+    </nav>
+
+    <div class="page-header">
+        <div class="page-header-inner">
+            <h1>All Research Products</h1>
+            <p>≥99% HPLC-verified purity · Full COA on every batch · Same-day shipping</p>
+        </div>
+    </div>
+
+    <div class="trust-bar">
+        <div class="trust-bar-inner">
+            <div class="trust-badge">🔬 Third-Party Tested</div>
+            <div class="trust-badge">📋 Full COA on Every Batch</div>
+            <div class="trust-badge">🏭 cGMP Manufacturing</div>
+            <div class="trust-badge">🇺🇸 USA Based &amp; Shipped</div>
+            <div class="trust-badge">🚚 Same-Day Shipping</div>
+            <div class="trust-badge">⭐ 106 Verified Reviews</div>
+        </div>
+    </div>
+
+    <div class="filter-bar">
+        <div class="filter-bar-inner">
+            <button class="filter-btn active">All</button>
+            <button class="filter-btn">Single Vials</button>
+            <button class="filter-btn">Specialty Blends</button>
+            <button class="filter-btn">Bulk Kits</button>
+            <button class="filter-btn">Intranasal Sprays</button>
+            <button class="filter-btn">Premier Kits</button>
+            <button class="filter-btn">Summer Specials</button>
+        </div>
+    </div>
+
+    <div class="shop-main">
+
+        <div class="cat-heading">
+            <h2>🔥 Popular Peptides</h2>
+            <a href="#">View All →</a>
+        </div>
+        <div class="product-grid">
+
+            <div class="product-card">
+                <span class="product-badge badge-out">Out of Stock</span>
+                <img class="product-img"
+                    src="https://media.premierbiolabs.com/premierbiocontainer/2026/04/WhatsApp-Image-2026-04-17-at-1.33.46-AM.jpeg"
+                    alt="BPC-157" />
+                <div class="product-body">
+                    <div class="product-cat">Single Vials</div>
+                    <div class="product-name">BPC-157</div>
+                    <div class="product-price"><span class="price-current">$42.00 – $66.00</span></div>
+                    <button class="btn-atc out">Out of Stock</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <span class="product-badge badge-sale">Sale!</span>
+                <img class="product-img"
+                    src="https://media.premierbiolabs.com/premierbiocontainer/2025/11/hf_20260306_213259_8b166e89-d0f3-409a-9537-facfb8e19c74.jpg"
+                    alt="GLP-3 RT 10mg" />
+                <div class="product-body">
+                    <div class="product-cat">Single Vials</div>
+                    <div class="product-name">GLP-3 RT 10mg</div>
+                    <div class="product-price">
+                        <span class="price-current">$69.00</span>
+                        <span class="price-original">$178.00</span>
+                    </div>
+                    <button class="btn-atc">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <span class="product-badge badge-out">Out of Stock</span>
+                <img class="product-img" src="https://media.premierbiolabs.com/premierbiocontainer/2025/11/NAD.jpg"
+                    alt="NAD+" />
+                <div class="product-body">
+                    <div class="product-cat">Single Vials</div>
+                    <div class="product-name">NAD+</div>
+                    <div class="product-price">
+                        <span class="price-current">$97.00</span>
+                        <span class="price-original">$110.00</span>
+                    </div>
+                    <button class="btn-atc out">Out of Stock</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <span class="product-badge badge-sale">Sale!</span>
+                <img class="product-img" src="https://media.premierbiolabs.com/premierbiocontainer/2025/11/GHK-Cu.png"
+                    alt="GHK-Cu" />
+                <div class="product-body">
+                    <div class="product-cat">Single Vials</div>
+                    <div class="product-name">GHK-Cu</div>
+                    <div class="product-price">
+                        <span class="price-current">$55.00</span>
+                        <span class="price-original">$78.00</span>
+                    </div>
+                    <button class="btn-atc">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <span class="product-badge badge-sale">Sale!</span>
+                <img class="product-img"
+                    src="https://media.premierbiolabs.com/premierbiocontainer/2025/11/GLUTATHIONE.jpg"
+                    alt="Glutathione" />
+                <div class="product-body">
+                    <div class="product-cat">Single Vials</div>
+                    <div class="product-name">Glutathione</div>
+                    <div class="product-price">
+                        <span class="price-current">$86.00</span>
+                        <span class="price-original">$123.00</span>
+                    </div>
+                    <button class="btn-atc">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <span class="product-badge badge-sale">Sale!</span>
+                <img class="product-img"
+                    src="https://media.premierbiolabs.com/premierbiocontainer/2026/03/hf_20260307_185550_931b2486-b4de-4911-9282-afb0b3ca0b51-1.png"
+                    alt="GLP-2 TZ 10mg" />
+                <div class="product-body">
+                    <div class="product-cat">Single Vials</div>
+                    <div class="product-name">GLP-2 TZ 10mg</div>
+                    <div class="product-price">
+                        <span class="price-current">$59.00</span>
+                        <span class="price-original">$97.00</span>
+                    </div>
+                    <button class="btn-atc">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <span class="product-badge badge-out">Out of Stock</span>
+                <img class="product-img"
+                    src="https://media.premierbiolabs.com/premierbiocontainer/2025/11/GLP-2-TZ-30-mg.jpg"
+                    alt="GLP-2 TZ 30mg" />
+                <div class="product-body">
+                    <div class="product-cat">Single Vials</div>
+                    <div class="product-name">GLP-2 TZ 30mg</div>
+                    <div class="product-price">
+                        <span class="price-current">$89.00</span>
+                        <span class="price-original">$288.00</span>
+                    </div>
+                    <button class="btn-atc out">Out of Stock</button>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="cat-heading">
+            <h2>🧪 Popular Blends</h2>
+            <a href="#">View All →</a>
+        </div>
+        <div class="product-grid">
+
+            <div class="product-card">
+                <span class="product-badge badge-sale">Sale!</span>
+                <img class="product-img"
+                    src="https://media.premierbiolabs.com/premierbiocontainer/2025/11/hf_20260306_204330_12696d6f-b19e-49f3-bf0a-558d797486c1-1.jpeg"
+                    alt="BPC-157+TB-500 Wolverine" />
+                <div class="product-body">
+                    <div class="product-cat">Specialty Blends</div>
+                    <div class="product-name">BPC-157+TB-500 (Wolverine)</div>
+                    <div class="product-price">
+                        <span class="price-current">$126.00</span>
+                        <span class="price-original">$142.00</span>
+                    </div>
+                    <button class="btn-atc">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <span class="product-badge badge-sale">Sale!</span>
+                <img class="product-img"
+                    src="https://media.premierbiolabs.com/premierbiocontainer/2025/11/hf_20260306_204642_467859e2-a73f-4839-8cdf-67b99cd35ccf-1.jpeg"
+                    alt="CJC-1295/IPA No DAC" />
+                <div class="product-body">
+                    <div class="product-cat">Specialty Blends</div>
+                    <div class="product-name">CJC-1295/IPA (No DAC)</div>
+                    <div class="product-price">
+                        <span class="price-current">$68.00</span>
+                        <span class="price-original">$78.00</span>
+                    </div>
+                    <button class="btn-atc">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <span class="product-badge badge-sale">Sale!</span>
+                <img class="product-img"
+                    src="https://media.premierbiolabs.com/premierbiocontainer/2025/11/hf_20260306_203110_a606759c-bf16-421b-949c-971b678f8614-1.jpeg"
+                    alt="GLOW" />
+                <div class="product-body">
+                    <div class="product-cat">Specialty Blends</div>
+                    <div class="product-name">GLOW</div>
+                    <div class="product-price">
+                        <span class="price-current">$127.00</span>
+                        <span class="price-original">$178.00</span>
+                    </div>
+                    <button class="btn-atc">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <span class="product-badge badge-sale">Sale!</span>
+                <img class="product-img"
+                    src="https://media.premierbiolabs.com/premierbiocontainer/2025/11/hf_20260306_203133_ea3f10e5-2042-4626-bcae-61d2be72b0ac-1.jpeg"
+                    alt="KLOW" />
+                <div class="product-body">
+                    <div class="product-cat">Specialty Blends</div>
+                    <div class="product-name">KLOW</div>
+                    <div class="product-price">
+                        <span class="price-current">$145.00</span>
+                        <span class="price-original">$155.00</span>
+                    </div>
+                    <button class="btn-atc">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <span class="product-badge badge-sale">Sale!</span>
+                <img class="product-img"
+                    src="https://media.premierbiolabs.com/premierbiocontainer/2025/11/hf_20260317_062144_4a076196-dbfa-4dbe-96ce-4822e6298478-1.png"
+                    alt="Cagrilinitide + GLP-1" />
+                <div class="product-body">
+                    <div class="product-cat">Specialty Blends</div>
+                    <div class="product-name">Cagrilinitide + GLP-1</div>
+                    <div class="product-price">
+                        <span class="price-current">$208.00</span>
+                        <span class="price-original">$221.99</span>
+                    </div>
+                    <button class="btn-atc">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img class="product-img"
+                    src="https://media.premierbiolabs.com/premierbiocontainer/2025/11/hf_20260306_204321_820407fe-aa17-4c8e-82dd-12a856090d55-1.jpeg"
+                    alt="Tesamorelin/Ipamorelin" />
+                <div class="product-body">
+                    <div class="product-cat">Specialty Blends</div>
+                    <div class="product-name">Tesamorelin/Ipamorelin</div>
+                    <div class="product-price"><span class="price-current">$139.00</span></div>
+                    <button class="btn-atc">Add to Cart</button>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="cat-heading">
+            <h2>📦 Popular Bulk Kits</h2>
+            <a href="#">View All →</a>
+        </div>
+        <div class="product-grid">
+
+            <div class="product-card">
+                <img class="product-img"
+                    src="https://media.premierbiolabs.com/premierbiocontainer/2026/04/hf_20260417_174645_35c19bae-683f-4b1c-b3ee-739356412cb8-1.png"
+                    alt="CJC-1295/IPA Bulk Kit" />
+                <div class="product-body">
+                    <div class="product-cat">Bulk Kits</div>
+                    <div class="product-name">CJC-1295/IPA (No DAC) Bulk Kit – 10 Pack</div>
+                    <div class="product-price"><span class="price-current">$645.00</span></div>
+                    <button class="btn-atc">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <span class="product-badge badge-sale">Sale!</span>
+                <img class="product-img"
+                    src="https://media.premierbiolabs.com/premierbiocontainer/2026/04/hf_20260416_183023_960facb8-70f8-495a-ad68-b6d6e47ce5ff-1.png"
+                    alt="Glutathione Bulk Kit" />
+                <div class="product-body">
+                    <div class="product-cat">Bulk Kits</div>
+                    <div class="product-name">Glutathione Bulk Kit (10 Pack)</div>
+                    <div class="product-price">
+                        <span class="price-current">$537.00</span>
+                        <span class="price-original">$860.00</span>
+                    </div>
+                    <button class="btn-atc">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img class="product-img"
+                    src="https://media.premierbiolabs.com/premierbiocontainer/2026/03/hf_20260310_180259_0978bc48-75e0-45fd-bdd1-085711a9882f.jpg"
+                    alt="GLP-3 RT 30mg Bulk Kit" />
+                <div class="product-body">
+                    <div class="product-cat">Bulk Kits</div>
+                    <div class="product-name">GLP-3 RT 30mg Bulk Kit (10 Pack)</div>
+                    <div class="product-price"><span class="price-current">$1,297.00</span></div>
+                    <button class="btn-atc">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img class="product-img"
+                    src="https://media.premierbiolabs.com/premierbiocontainer/2026/03/SELANK-Bulk-Kit.png"
+                    alt="Selank Bulk Kit" />
+                <div class="product-body">
+                    <div class="product-cat">Bulk Kits</div>
+                    <div class="product-name">Selank 10mg Bulk Kit – 10 Pack</div>
+                    <div class="product-price"><span class="price-current">$560.00</span></div>
+                    <button class="btn-atc">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img class="product-img"
+                    src="https://media.premierbiolabs.com/premierbiocontainer/2026/03/BPC-157-Bulk-Kit.png"
+                    alt="BPC-157 Bulk Kit" />
+                <div class="product-body">
+                    <div class="product-cat">Bulk Kits</div>
+                    <div class="product-name">BPC-157 10mg Bulk Kit – 10 Pack</div>
+                    <div class="product-price"><span class="price-current">$349.00</span></div>
+                    <button class="btn-atc">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img class="product-img"
+                    src="https://media.premierbiolabs.com/premierbiocontainer/2026/03/TB-500-Bulk-Kit.jpg.jpeg"
+                    alt="TB-500 Bulk Kit" />
+                <div class="product-body">
+                    <div class="product-cat">Bulk Kits</div>
+                    <div class="product-name">TB-500 10mg Bulk Kit – 10 Pack</div>
+                    <div class="product-price"><span class="price-current">$624.00</span></div>
+                    <button class="btn-atc">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img class="product-img"
+                    src="https://media.premierbiolabs.com/premierbiocontainer/2026/03/OXYTOCIN-Bulk-Kit.png"
+                    alt="Oxytocin Bulk Kit" />
+                <div class="product-body">
+                    <div class="product-cat">Bulk Kits</div>
+                    <div class="product-name">Oxytocin 10mg Bulk Kit – 10 Pack</div>
+                    <div class="product-price"><span class="price-current">$424.00</span></div>
+                    <button class="btn-atc">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img class="product-img"
+                    src="https://media.premierbiolabs.com/premierbiocontainer/2026/03/SNAP-8-Bulk-Kit.png"
+                    alt="SNAP-8 Bulk Kit" />
+                <div class="product-body">
+                    <div class="product-cat">Bulk Kits</div>
+                    <div class="product-name">SNAP-8 10mg Bulk Kit – 10 Pack</div>
+                    <div class="product-price"><span class="price-current">$304.00</span></div>
+                    <button class="btn-atc">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img class="product-img"
+                    src="https://media.premierbiolabs.com/premierbiocontainer/2026/01/Glow-bulk-kit-10-pack-1.jpg"
+                    alt="GLOW Bulk Kit" />
+                <div class="product-body">
+                    <div class="product-cat">Bulk Kits</div>
+                    <div class="product-name">Bulk Kit – GLOW (10 Pack)</div>
+                    <div class="product-price"><span class="price-current">$924.00</span></div>
+                    <button class="btn-atc">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img class="product-img"
+                    src="https://media.premierbiolabs.com/premierbiocontainer/2025/11/hf_20260306_185451_66ed1053-51b9-48c3-bc90-17550de7d581-1-1.jpeg"
+                    alt="GLP-3 RT 10mg Bulk Kit" />
+                <div class="product-body">
+                    <div class="product-cat">Bulk Kits</div>
+                    <div class="product-name">Bulk Kit – GLP-3 RT 10mg (10 Pack)</div>
+                    <div class="product-price"><span class="price-current">$798.00</span></div>
+                    <button class="btn-atc">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img class="product-img"
+                    src="https://media.premierbiolabs.com/premierbiocontainer/2025/11/hf_20260306_184438_c2186d03-7fdc-46b3-ac1c-8bbb83fff1df-1.jpeg"
+                    alt="GHK-Cu Bulk Kit" />
+                <div class="product-body">
+                    <div class="product-cat">Bulk Kits</div>
+                    <div class="product-name">Bulk Kit – GHK-Cu 100mg (10 Pack)</div>
+                    <div class="product-price"><span class="price-current">$398.00</span></div>
+                    <button class="btn-atc">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img class="product-img"
+                    src="https://media.premierbiolabs.com/premierbiocontainer/2025/11/hf_20260306_214344_8cd31f22-56b6-43ae-a295-ebd8c92ecbc0.jpg"
+                    alt="KLOW Bulk Kit" />
+                <div class="product-body">
+                    <div class="product-cat">Bulk Kits</div>
+                    <div class="product-name">Bulk Kit – KLOW 80mg (10 Pack)</div>
+                    <div class="product-price"><span class="price-current">$1,090.00</span></div>
+                    <button class="btn-atc">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <span class="product-badge badge-out">Out of Stock</span>
+                <img class="product-img"
+                    src="https://media.premierbiolabs.com/premierbiocontainer/2025/11/hf_20260306_203113_2c57b9da-0755-48ce-9f82-162b881e6df4-1.png"
+                    alt="NAD+ Bulk Kit" />
+                <div class="product-body">
+                    <div class="product-cat">Bulk Kits</div>
+                    <div class="product-name">Bulk Kit – NAD+ 500mg (10 Pack)</div>
+                    <div class="product-price"><span class="price-current">$490.00</span></div>
+                    <button class="btn-atc out">Out of Stock</button>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="cta-banner">
+            <h2>Ready to Upgrade Your Research?</h2>
+            <p>39+ compounds. Full COA on every batch. Same-day shipping. 106 verified reviews.</p>
+            <a href="#" class="btn-green">Browse Full Catalog →</a>
+        </div>
+
+    </div>
+
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <img class="logo"
+                    src="https://media.premierbiolabs.com/premierbiocontainer/2025/11/PNG-01-scaled-e1762178786665-300x153.png"
+                    alt="Premier Bio Labs" />
+                <p>Leading provider of research and bio-laboratory solutions.</p>
+                <img class="payment"
+                    src="https://media.premierbiolabs.com/premierbiocontainer/2025/11/payment-options-transparent-e1761198728242.png"
+                    alt="Payment Options" />
+            </div>
+            <div class="footer-col">
+                <h5>Legal</h5>
+                <ul>
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">Wholesale Terms</a></li>
+                    <li><a href="#">Return Policy</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Other Policies</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h5>Get in Touch</h5>
+                <ul>
+                    <li><a href="mailto:support@premierbiolabs.com">support@premierbiolabs.com</a></li>
+                    <li><a href="tel:3073702330">Call/Text 672 823 628 </li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p> Premier Bio Labs, All rights reserved.</p>
+            <p>All products are intended exclusively for research and development purposes and are strictly not for
+                human consumption or therapeutic use. Not intended to diagnose, treat, cure, or prevent any disease.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+            });
+        });
+    </script>
+
+</body>
+
+</html>

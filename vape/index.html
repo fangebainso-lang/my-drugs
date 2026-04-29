@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vape Store</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: Poppins;
+            background: #0b0b0b;
+            color: #fff;
+        }
+
+        /* 🔴 RED HEADER */
+        .navbar {
+            background: #b30000;
+            padding: 12px 0;
+        }
+
+        .navbar-brand {
+            color: #fff !important;
+            font-weight: 700;
+        }
+
+        .menu a {
+            color: #fff;
+            margin: 0 10px;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .menu a:hover {
+            color: #000;
+        }
+
+        .search-box {
+            width: 250px;
+        }
+
+        .cart {
+            color: #fff;
+            font-weight: 600;
+        }
+
+        /* HERO */
+        .hero {
+            height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.9)),
+                url('https://images.unsplash.com/photo-1600180758890-6b94519a8ba6') center/cover;
+        }
+
+        .hero h1 {
+            font-size: 55px;
+            font-weight: 700;
+        }
+
+        /* BUTTON */
+        .btn-main {
+            background: #b30000;
+            border: none;
+            color: #fff;
+            padding: 12px 25px;
+            transition: 0.3s;
+        }
+
+        .btn-main:hover {
+            background: #ff0000;
+        }
+
+        /* PRODUCTS */
+        .card {
+            background: #141414;
+            border: none;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+        }
+
+        .card img {
+            height: 240px;
+            object-fit: cover;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- 🔴 HEADER -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+
+            <a class="navbar-brand" href="#">VAPING SUPPLY</a>
+
+            <div class="menu d-none d-lg-block">
+                <a href="#">HOME</a>
+                <a href="#">SHOP</a>
+                <a href="#">BUY DISPOSABLE VAPES</a>
+                <a href="#">HOW TO ORDER</a>
+                <a href="#">ABOUT</a>
+                <a href="#">CONTACT</a>
+            </div>
+
+            <input class="form-control search-box d-none d-md-block" placeholder="Search...">
+
+            <div class="cart ms-3">
+                CART / $0.00 🛒
+            </div>
+
+        </div>
+    </nav>
+
+    <!-- 🔥 HERO -->
+    <section class="hero">
+        <div>
+            <h1 data-aos="fade-up">Premium Vape Collection</h1>
+            <p data-aos="fade-up" data-aos-delay="200">High quality disposable vapes</p>
+            <button class="btn btn-main mt-3">Shop Now</button>
+        </div>
+    </section>
+
+    <!-- 🔥 PRODUCT GRID (10–15 VAPE IMAGES) -->
+    <section class="container py-5">
+        <h2 class="text-center mb-5">Featured Vapes</h2>
+
+        <div class="row g-4">
+
+            <!-- 1 -->
+            <div class="col-md-3" data-aos="zoom-in">
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1600180758890-6b94519a8ba6">
+                </div>
+            </div>
+
+            <!-- 2 -->
+            <div class="col-md-3" data-aos="zoom-in">
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1615486364462-ef6363d4c0c4">
+                </div>
+            </div>
+
+            <!-- 3 -->
+            <div class="col-md-3" data-aos="zoom-in">
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1622542796258-9b2f0c0c3e23">
+                </div>
+            </div>
+
+            <!-- 4 -->
+            <div class="col-md-3" data-aos="zoom-in">
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1599058917212-d750089bc07e">
+                </div>
+            </div>
+
+            <!-- 5 -->
+            <div class="col-md-3" data-aos="zoom-in">
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1585386959984-a41552231658">
+                </div>
+            </div>
+
+            <!-- 6 -->
+            <div class="col-md-3" data-aos="zoom-in">
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1606813907291-d86efa9b94db">
+                </div>
+            </div>
+
+            <!-- 7 -->
+            <div class="col-md-3" data-aos="zoom-in">
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1600180758890-6b94519a8ba6">
+                </div>
+            </div>
+
+            <!-- 8 -->
+            <div class="col-md-3" data-aos="zoom-in">
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1615486364462-ef6363d4c0c4">
+                </div>
+            </div>
+
+            <!-- 9 -->
+            <div class="col-md-3" data-aos="zoom-in">
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1622542796258-9b2f0c0c3e23">
+                </div>
+            </div>
+
+            <!-- 10 -->
+            <div class="col-md-3" data-aos="zoom-in">
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1599058917212-d750089bc07e">
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+    <script>
+        AOS.init({ duration: 1000, once: true });
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<style>
+    * {
+        box-sizing: border-box;
+        font-family: 'Segoe UI', Arial, sans-serif;
+    }
+
+    body {
+        background-color: #f1f4f5;
+        /* Light grey background */
+        margin: 0;
+        padding: 20px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+    }
+
+    .contact-container {
+        display: grid;
+        grid-template-columns: 1fr 1.2fr;
+        background: #fff;
+        max-width: 1000px;
+        width: 100%;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        border-radius: 10px;
+        overflow: hidden;
+    }
+
+    /* Left Section Styling */
+    .contact-info {
+        padding: 50px;
+        background-color: #fcfdfe;
+    }
+
+    .sub-heading {
+        color: #77f055;
+        text-transform: uppercase;
+        font-size: 14px;
+        letter-spacing: 2px;
+        font-weight: bold;
+    }
+
+    .main-heading {
+        color: #0a0a0a;
+        margin: 10px 0;
+        font-size: 2.2rem;
+    }
+
+    .divider {
+        border: 0;
+        border-top: 1px solid #ddd;
+        margin: 30px 0;
+        width: 100%;
+    }
+
+    .info-block {
+        display: flex;
+        align-items: center;
+        margin-bottom: 25px;
+    }
+
+    .icon-circle {
+        width: 50px;
+        height: 50px;
+        background: #77f055;
+        /* Greyish color from image */
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-right: 20px;
+        font-size: 1.2rem;
+    }
+
+    .info-block h4 {
+        margin: 0;
+        color: #0f0e0e;
+        font-size: 16px;
+    }
+
+    .info-block p {
+        margin: 2px 0 0;
+        color: #0f0f0f;
+        line-height: 1.4;
+    }
+
+    /* Right Section (Form) Styling */
+    .contact-form {
+        padding: 50px;
+        background-color: white;
+    }
+
+    .form-title {
+        color: #050505;
+        margin-bottom: 30px;
+        font-size: 1.8rem;
+    }
+
+    .form-row {
+        display: flex;
+        gap: 20px;
+    }
+
+    .input-group {
+        margin-bottom: 20px;
+        width: 100%;
+    }
+
+    .input-group label {
+        display: block;
+        margin-bottom: 8px;
+        color: #555;
+        font-size: 14px;
+    }
+
+    .input-group input,
+    .input-group textarea {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        background: #f9f9f9;
+        font-size: 15px;
+    }
+
+    .send-btn {
+        width: 100%;
+        background-color: #77f055;
+        /* Teal color */
+        color: white;
+        border: none;
+        padding: 15px;
+        font-size: 16px;
+        border-radius: 4px;
+        cursor: pointer;
+        transition: background 0.3s;
+        font-weight: bold;
+    }
+
+    .send-btn:hover {
+        background-color: #0d0e0d;
+    }
+
+    /* Mobile Responsive */
+    @media (max-width: 850px) {
+        .contact-container {
+            grid-template-columns: 1fr;
+        }
+
+        .form-row {
+            flex-direction: column;
+            gap: 0;
+        }
+    }
+</style>
+
+<body>
+
+    <div class="contact-section">
+        <div class="contact-container">
+            <div class="contact-info">
+                <span class="sub-heading">Get In Touch</span>
+                <h1 class="main-heading">Contact Us</h1>
+                <hr class="divider">
+
+                <div class="info-block">
+                    <div class="icon-circle"><i class="fas fa-building"></i></div>
+                    <div>
+                        <h4>Corporate Address</h4>
+                        <p>1603 Capitol Ave Suite 413<br>Cheyenne, WY 82001</p>
+                    </div>
+                </div>
+
+                <div class="info-block">
+                    <div class="icon-circle"><i class="fas fa-phone-alt"></i></div>
+                    <div>
+                        <h4>Call or Text</h4>
+                        <p>683-402-620 </p>
+                    </div>
+                </div>
+
+                <div class="info-block">
+                    <div class="icon-circle"><i class="fas fa-envelope"></i></div>
+                    <div>
+                        <h4>Email Us</h4>
+                        <p>info@premierbiolabs.com</p>
+                    </div>
+                </div>
+
+                <div class="info-block">
+                    <div class="icon-circle"><i class="fas fa-clock"></i></div>
+                    <div>
+                        <h4>Customer Service Hours</h4>
+                        <p>Monday - Friday: 9am - 5pm</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="contact-form">
+                <h2 class="form-title">Leave A Message</h2>
+                <form action="#">
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label>Name</label>
+                            <input type="text" placeholder="Name">
+                        </div>
+                        <div class="input-group">
+                            <label>Phone</label>
+                            <input type="text" placeholder="Phone">
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Subject</label>
+                        <input type="text" placeholder="Subject">
+                    </div>
+
+                    <div class="input-group">
+                        <label>Email</label>
+                        <input type="email" placeholder="Email">
+                    </div>
+
+                    <div class="input-group">
+                        <label>Message</label>
+                        <textarea rows="5" placeholder="Message"></textarea>
+                    </div>
+
+                    <button type="submit" class="send-btn">
+                        <i class="fas fa-paper-plane"></i> Send Message
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>
